@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tuyển Sinh Công An</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:-apple-system,sans-serif;}
+
+body{
+    background:#f2f4f8;
+    display:flex;
+    flex-direction:column;
+    min-height:100vh;
+}
+
+/* ===== BANNER ===== */
+.top-banner{
+    display:flex;
+    align-items:center;
+    gap:15px;
+    padding:20px;
+    background:url('https://picsum.photos/800/400') center/cover;
+    position:relative;
+    color:white;
+}
+
+.top-banner::before{
+    content:"";
+    position:absolute;
+    inset:0;
+    background:rgba(0,0,0,0.5);
+}
+
+.top-banner *{position:relative;z-index:1;}
+
+.logo{
+    width:70px;
+    height:70px;
+    border-radius:50%;
+    border:3px solid white;
+}
+
+.text .small{
+    font-size:14px;
+    color:gold;
+    white-space:nowrap;
+}
+
+.text .big{
+    font-size:20px;
+    font-weight:bold;
+}
+
+/* ===== MENU ===== */
+nav{
+    display:flex;
+    justify-content:space-around;
+    background:rgba(0,47,108,0.95);
+    padding:14px;
+    position:sticky;
+    top:0;
+    z-index:1000;
+}
+
+nav a{
+    color:white;
+    text-decoration:none;
+    font-weight:600;
+}
+
+/* ===== OVERLAY ===== */
+.overlay{
+    position:fixed;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,0.3);
+    backdrop-filter:blur(5px);
+    display:none;
+    z-index:998;
+}
+
+/* ===== DROPDOWN ===== */
+.dropdown{position:relative;}
+
+.dropdown-menu{
+    position:absolute;
+    top:45px;
+    right:0;
+    background:white;
+    border-radius:14px;
+    width:200px;
+    box-shadow:0 10px 25px rgba(0,0,0,0.2);
+    transform:translateY(-10px);
+    opacity:0;
+    pointer-events:none;
+    transition:0.25s;
+}
+
+.dropdown-menu.show{
+    transform:translateY(0);
+    opacity:1;
+    pointer-events:auto;
+}
+
+.dropdown-menu a{
+    display:block;
+    padding:12px;
+    color:#333;
+    text-decoration:none;
+    border-bottom:1px solid #eee;
+}
+
+/* ===== PAGE ===== */
+.page{display:none;animation:fade 0.3s;}
+.active{display:block;}
+
+@keyframes fade{
+from{opacity:0;transform:translateY(10px);}
+to{opacity:1;transform:translateY(0);}
+}
+
+.container{padding:12px;flex:1;}
+
+.card{
+    background:white;
+    padding:15px;
+    margin-bottom:12px;
+    border-radius:14px;
+    box-shadow:0 6px 15px rgba(0,0,0,0.08);
+}
+
+/* GRID TRƯỜNG */
+.grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:10px;
+}
+
+.school{
+    background:white;
+    padding:12px;
+    border-radius:12px;
+    cursor:pointer;
+    box-shadow:0 4px 10px rgba(0,0,0,0.1);
+}
+
+/* BACK */
+.back{
+    margin-bottom:10px;
+    color:#007bff;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+/* FOOTER */
+.footer{
+    text-align:center;
+    padding:15px;
+    font-size:13px;
+    margin-top:auto;
+}
+
+/* CHAT */
+.chat-button{
+    position:fixed;
+    bottom:20px;
+    right:20px;
+    width:60px;
+    height:60px;
+    background:#0084ff;
+    border-radius:50%;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    cursor:pointer;
+    transition:0.4s;
+    z-index:9999;
+}
+
+.chat-button i{
+    color:white;
+    font-size:26px;
+}
+
+.chat-button.active{
+    background:black;
+    transform:rotate(360deg);
+}
+
+.chat-popup{
+    position:fixed;
+    bottom:90px;
+    right:20px;
+    width:260px;
+    display:none;
+    z-index:9999;
+}
+
+.chat-popup.show{display:block;}
+</style>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body>
+
+<!-- BANNER -->
+<div class="top-banner">
+<img class="logo" src="https://picsum.photos/100">
+<div class="text">
+<div class="small">Phòng tổ chức cán bộ - Công an tỉnh Thái Nguyên</div>
+<div class="big">CỔNG TUYỂN SINH</div>
+</div>
+</div>
+
+<div id="overlay" class="overlay" onclick="closeMenu()"></div>
+
+<!-- MENU -->
+<nav>
+<a onclick="showPage('home')">Trang chủ</a>
+<a onclick="showPage('info')">Thông tin</a>
+
+<div class="dropdown">
+<a onclick="toggleMenu()">Tiện ích ⌄</a>
+
+<div id="dropdownMenu" class="dropdown-menu">
+<a onclick="goPage('healthPage')">💪 Sức khỏe</a>
+<a onclick="goPage('schoolsPage')">🏫 Trường</a>
+</div>
+</div>
+</nav>
+
+<!-- HOME -->
+<div id="home" class="page active">
+<div class="container">
+<div class="card">Trang chủ</div>
+</div>
+</div>
+
+<!-- HEALTH -->
+<div id="healthPage" class="page">
+<div class="container">
+<div class="back" onclick="showPage('home')">← Quay lại</div>
+
+<div class="card">
+<h3>💪 Tiêu chuẩn sức khỏe</h3>
+<p>- Sức khỏe loại 1,2<br>
+- Nam 1m64-1m95 | Nữ 1m58-1m80<br>
+- Thị lực ≥ 9/10<br>
+- Không xăm, không dị dạng</p>
+</div>
+
+</div>
+</div>
+
+<!-- SCHOOLS -->
+<div id="schoolsPage" class="page">
+<div class="container">
+
+<div class="back" onclick="showPage('home')">← Quay lại</div>
+
+<div class="card">
+<h3>🏫 Danh sách trường</h3>
+
+<div class="grid">
+
+<div class="school" onclick="openSchool('ANND')">
+Học viện ANND
+</div>
+
+<div class="school" onclick="openSchool('CSND')">
+Học viện CSND
+</div>
+
+<div class="school" onclick="openSchool('PCCC')">
+ĐH PCCC
+</div>
+
+</div>
+
+</div>
+</div>
+</div>
+
+<!-- DETAIL -->
+<div id="schoolDetail" class="page">
+<div class="container">
+
+<div class="back" onclick="showPage('schoolsPage')">← Quay lại</div>
+
+<div class="card">
+<h3 id="name"></h3>
+<p id="info"></p>
+</div>
+
+</div>
+</div>
+
+<!-- FOOTER -->
+<div class="footer">© 2026 Công an tỉnh Thái Nguyên</div>
+
+<!-- CHAT -->
+<div class="chat-button" id="chatBtn">
+<i class="fa-solid fa-comment-dots" id="icon"></i>
+</div>
+
+<div class="chat-popup" id="chatPopup">
+<div class="card" onclick="openAI()">Trợ lý AI</div>
+</div>
+
+<script>
+function showPage(id){
+document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+document.getElementById(id).classList.add('active');
+window.scrollTo(0,0);
+}
+
+function toggleMenu(){
+let m=document.getElementById("dropdownMenu");
+let o=document.getElementById("overlay");
+
+if(m.classList.contains("show")){
+closeMenu();
+}else{
+m.classList.add("show");
+o.style.display="block";
+}
+}
+
+function closeMenu(){
+document.getElementById("dropdownMenu").classList.remove("show");
+document.getElementById("overlay").style.display="none";
+}
+
+function goPage(p){
+closeMenu();
+showPage(p);
+}
+
+function openSchool(id){
+let n="",i="";
+if(id=="ANND"){n="Học viện ANND";i="A00 C03 D01";}
+if(id=="CSND"){n="Học viện CSND";i="A00 C03 D01";}
+if(id=="PCCC"){n="ĐH PCCC";i="A00 A01";}
+document.getElementById("name").innerText=n;
+document.getElementById("info").innerText=i;
+showPage("schoolDetail");
+}
+
+/* CHAT */
+const btn=document.getElementById("chatBtn");
+const popup=document.getElementById("chatPopup");
+const icon=document.getElementById("icon");
+
+btn.onclick=function(){
+btn.classList.toggle("active");
+popup.classList.toggle("show");
+
+if(btn.classList.contains("active")){
+icon.classList.replace("fa-comment-dots","fa-xmark");
+}else{
+icon.classList.replace("fa-xmark","fa-comment-dots");
+}
+}
+
+function openAI(){
+window.open("https://tr-l-o-h-tr-tuy-n-sinh-cand-ph-ng-t-ch-c-c-n-b-c-778501606982.us-west1.run.app/");
+}
+</script>
+
+</body>
+</html>
